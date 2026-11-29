@@ -101,3 +101,10 @@ set_tests_properties(cli_prusa_3mf_part_extruders PROPERTIES
     LABELS "CLI;RequiresApp"
     SKIP_RETURN_CODE 77
     TIMEOUT 900)
+
+add_test(NAME cli_gcode_thumbnails
+    COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/test_cli_gcode_thumbnails.sh $<TARGET_FILE:OrcaSlicer> ${ORCA_CLI_TEST_PYTHON})
+set_tests_properties(cli_gcode_thumbnails PROPERTIES
+    LABELS "CLI;RequiresApp"
+    SKIP_RETURN_CODE 77
+    TIMEOUT 300)
